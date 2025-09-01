@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body  class="d-flex flex-column justify-content-between">
+    <header>
+<nav class="navbar navbar-expand navbar-dark fixed-top" style="background-image:linear-gradient(to right,white,#ECECEC,#ECECEC,#ECECEC,white)">
+  <div class="container-fluid mx-5">
+    <div class="collapse navbar-collapse" id="mynavbar">
+      <ul class="navbar-nav me-auto align-items-center">
+        <li class="nav-item">
+         <p class="h4"><b>English</b></p>
+        </li>
+        <li class="nav-item">
+         <img src="assets/logo.png" alt="">
+        </li>
+        <li class="nav-item">
+           <p class="h4"><b>জানালা</b></p>
+        </li>
+      </ul>
+      <div class="gap-2 justify-content-between d-flex">
+        <button onclick="FrequentlyAskedQuestions()" class=" btn btn-outline-primary py-1 gap-2 d-flex align-items-center"><img src="assets/fa-circle-question.png" class="h-50 w-50" alt="">FAQ</button>
+        <button onclick="LetsLearnVocabularies()" class=" btn btn-outline-primary py-1 gap-2 d-flex align-items-center"><img src="assets/fa-book-open.png" class="h-50 w-50" alt="">Learn</button>
+        <button class=" btn btn-outline-primary py-1 gap-2 d-flex align-items-center"><img src="assets/fa-arrow-right-from-bracket.png" class="h-50 w-50" alt="">Logout</button>
+    </div>
+    </div>
+  </div>
+</nav>
+    </header>
+    <main style="gap:5%;" class=" d-flex flex-column container">
+      <div style="margin-bottom:4%;" class="pt-5 d-flex justify-content-between">
+        <div style="width: 41%;" class=" d-flex flex-column justify-content-center gap-3">
+          <p class="h2"><b><span class="text-primary">English</span> is Easy!!</b></p>
+        <p>আজ থেকেই আপনার ভাষা শেখার যাত্রা শুরু করুন। আপনি যদি নতুন হন অথবা আপনার দক্ষতা বাড়াতে চান, আমাদের Interactive Lessons আপনাকে নিয়ে যাবে অন্য একটি Level এ</p>
+        <input id="inputField" type="text" class="w-50 form-control" placeholder="Enter Your Name">
+        <input id="passwordField" type="password" class="w-50 form-control" placeholder="Enter Login Code (123456)">
+        <button id="getStartedButton" class="btn btn-primary w-25">Get Started</button>
+        </div>
+        <aside style="width: 42%;" class="align-content-center">
+        
+          <img src="assets/hero-student.png" style="width:100%;" alt="">
+      
+        </aside>
+      </div>
+      <div id="learn" class=" d-flex flex-column justify-content-center gap-5">
+       <div class="h3 d-flex justify-content-center">Let's Learn Vocabularies</div>
+        <div id="vocabularySection" class="gap-2 d-flex justify-content-center mb-3 "></div>
+        <div id="vocabularySectionMain" style="background-color:#ECECEC" class="d-flex rounded justify-content-center align-items-center flex-column p-5">
+          <p>আপনি এখনো কোন Lesson Select করেন নি</p>
+          <p class="h3">একটি Lesson Select করুন।</p>
+        </div>
+      </div>
+      <div id="FAQ" class="pt-5 d-flex flex-column align-items-center gap-3">
+        <p class="h3 mb-5 pt-2" >Frequently Asked Questions</p>
+          <div id="question1" style="background-color: #ECECEC;" type="button" data-bs-toggle="collapse" data-bs-target="#ans1" class="p-3 rounded w-100"><div class="w-100 d-flex justify-content-between"><p class="p-0 m-0">1. What is the difference between var, let and const?</p><button style="border: none;background-color:transparent;display:block;" id="plus" class="m-0 p-0 "><b>+</b></button><button style="display: none; border: none;background-color:transparent" id="minus" class="m-0 p-0 h5"><b>-</b></button></div>
+        <p class="text-secondary m-0 p-0 collapse" id="ans1">In JavaScript, var, let, and const are used to declare variables but differ in scope, re-declaration, and mutability. var is function-scoped, can be re-declared and updated, and is hoisted with an initial value of undefined. let is block-scoped, cannot be re-declared in the same block but can be updated, and is hoisted but uninitialized. const is also block-scoped, cannot be re-declared or reassigned, but objects and arrays declared with const can have their contents modified.</p>
+        </div>
+        <div id="question2" style="background-color: #ECECEC;" type="button" data-bs-toggle="collapse" data-bs-target="#ans2" class="p-3 rounded w-100"><div class="w-100 d-flex justify-content-between"><p class="p-0 m-0">2. What is the difference between map, foreach and filter?</p><button style="border: none;background-color:transparent;display:block;" id="plus" class="m-0 p-0 "><b>+</b></button><button style="display: none; border: none;background-color:transparent" id="minus" class="m-0 p-0 h5"><b>-</b></button></div>
+        <p class="text-secondary m-0 p-0 collapse" id="ans2">forEach simply loops through each array element to perform an action and does not return a new array. map transforms each element and returns a new array of the same length with the modified values. filter, on the other hand, returns a new array containing only the elements that satisfy a given condition, which can result in a shorter array.</p>
+        </div>
+           <div id="question3" style="background-color: #ECECEC;" type="button" data-bs-toggle="collapse" data-bs-target="#ans3" class="p-3 rounded w-100"><div class="w-100 d-flex justify-content-between"><p class="p-0 m-0">3. What are arrow functions and how are they different from regular function?</p><button style="border: none;background-color:transparent;display:block;" id="plus" class="m-0 p-0 "><b>+</b></button><button style="display: none; border: none;background-color:transparent" id="minus" class="m-0 p-0 h5"><b>-</b></button></div>
+        <p class="text-secondary m-0 p-0 collapse" id="ans3">Arrow functions in JavaScript are a shorter way to write functions using the => syntax and were introduced in ES6. Unlike regular functions, arrow functions do not have their own this or arguments; instead, they inherit this from the surrounding scope, making them useful in callbacks and object methods where this binding is needed. They also cannot be used as constructors with new. Overall, arrow functions offer cleaner syntax but are best for non-method, simple functions.
+</p>
+        </div>
+        <div id="question4" style="background-color: #ECECEC;" type="button" data-bs-toggle="collapse" data-bs-target="#ans4" class="p-3 rounded w-100"><div class="w-100 d-flex justify-content-between"><p class="p-0 m-0">4. How do javascript promises work?</p><button style="border: none;background-color:transparent;display:block;" id="plus" class="m-0 p-0 "><b>+</b></button><button style="display: none; border: none;background-color:transparent" id="minus" class="m-0 p-0 h5"><b>-</b></button></div>
+        <p class="text-secondary m-0 p-0 collapse" id="ans4">JavaScript promises work by representing the eventual result of an asynchronous operation. A promise starts in a pending state and either becomes fulfilled with a value or rejected with an error. You can handle the success with .then(), errors with .catch(), and run final code with .finally(). This allows asynchronous tasks like API calls to run without blocking the main thread, making the code cleaner and easier to manage than nested callbacks.
+</p>
+        </div>
+        <div id="question5" style="background-color: #ECECEC;" type="button" data-bs-toggle="collapse" data-bs-target="#ans5" class="p-3 rounded w-100"><div class="w-100 d-flex justify-content-between"><p class="p-0 m-0">5. How does closure work in javascript</p><button style="border: none;background-color:transparent;display:block;" id="plus" class="m-0 p-0 "><b>+</b></button><button style="display: none; border: none;background-color:transparent" id="minus" class="m-0 p-0 h5"><b>-</b></button></div>
+        <p class="text-secondary m-0 p-0 collapse" id="ans5">In JavaScript, a closure works when an inner function remembers and can access variables from its outer function even after the outer function has finished executing. This happens because the inner function “closes over” its lexical scope, allowing it to keep using those variables. Closures are often used for data privacy, maintaining state, and creating functions with persistent memory.
+</p>
+        </div>
+      </div>
+    </main>
+    <footer style="border-top:1px solid rgb(236, 118, 118);" class="align-items-end mt-5">
+      <div class=" w-100 p-3 container d-flex justify-content-between align-items-end">
+      <div>
+        <ul  class="d-flex ms-0 ps-0 gap-0">
+        <li style="list-style-type: none;">
+         <p class="h4 pt-1"><b>English</b></p>
+        </li>
+        <li style="list-style-type: none;">
+         <img src="assets/logo.png" alt="">
+        </li>
+        <li style="list-style-type: none;">
+           <p class="h4 pt-1"><b>জানালা</b></p>
+        </li>
+      </ul>
+      <p class="my-1">
+        ইংরেজি শিখুন সহজে
+      </p>
+      <p>
+        Providing ED-Tech Applications since 2025
+      </p>
+      </div>
+      <div style="width: 200px;" class="d-flex flex-column gap-0 ">
+        <p class="mb-0">FOLLOW US</p>
+        <div class="d-flex gap-5 mt-1">
+          <img src="assets/fb-thumb.png" class="h-3 w-3" alt="">
+          <img src="assets/youtube-thumb.png" class="h-3 w-3" alt="">
+          <img src="assets/instagram-thumb.png" class="h-3 w-3" alt="">
+        </div>
+      </div>
+      </div>
+    </footer>
+    <script>
+      const vocabularySection = document.getElementById("vocabularySection");
+      function FrequentlyAskedQuestions(){
+        document.getElementById("FAQ").scrollIntoView({behavior:"smooth"});
+      }
+      function LetsLearnVocabularies(){
+         document.getElementById("learn").scrollIntoView({behavior:"smooth"});
+      }
+      function loadCategories(){
+        fetch("https://openapi.programming-hero.com/api/levels/all").then((res)=>res.json()).then((data)=>displayCategories(data.data));
+      }
+      function displayCategories(data){
+      for (let i of data){
+      let buttons = document.createElement("button");
+      const img = document.createElement("img");
+      img.src="assets/fa-book-open.png";
+      img.classList.add("h-50","w-25");
+      const p = document.createElement("p");
+      p.innerHTML=`lesson-${i.level_no}`;
+      let levelNo = i.level_no;
+      p.classList.add("p-0","m-0","h6");
+      buttons.appendChild(img);
+      buttons.appendChild(p);
+      buttons.classList.add("btn","btn-outline-primary","d-flex","py-1","gap-2","align-items-center");
+      vocabularySection.appendChild(buttons);
+      buttons.addEventListener("click",status);
+      function status(){
+        fetch(`https://openapi.programming-hero.com/api/level/${i.level_no}`).then((res)=>res.json()).then((dataChild)=>display(dataChild.data));
+        function display(dataChild) {
+          if(dataChild.length===0){
+            let vocabularySectionMain = document.getElementById("vocabularySectionMain");
+        vocabularySectionMain.innerHTML=`<div class="d-flex flex-column g-5 py-3 align-items-center">
+          <img src="assets/alert-error.png" class="h-400 w-400" alt="">
+          <p>এই Lesson এ এখনো কোন Vocabulary যুক্ত করা হয় নি</p>
+            <h3>নেক্সট Lesson এ যান</h3>
+
+          </div>`;
+          }
+          else{
+        let vocabularySectionMain = document.getElementById("vocabularySectionMain");
+        vocabularySectionMain.innerHTML="";
+        vocabularySectionMain.style.height="";
+        vocabularySectionMain.classList="p-3";
+        vocabularySectionMain.classList.add("container","rounded");
+        const div1 = document.createElement("div");
+         vocabularySectionMain.appendChild(div1);
+        div1.classList.add("row","g-3");
+        div1.innerHTML="";
+        for (let index = 1; index <= dataChild.length; index++){
+               
+
+          
+                  const colMdFour = document.createElement("div");
+              colMdFour.classList.add("col-md-4");
+                  div1.appendChild(colMdFour);
+
+                const div =  document.createElement("div");
+      div.classList.add("card","text-center","border");
+      colMdFour.appendChild(div);
+
+    const childDiv = document.createElement("div");
+    childDiv.classList.add("card-body");
+    div.appendChild(childDiv);
+
+        const child2Div1 = document.createElement("h4");
+        child2Div1.classList.add("card-title","mt-2");
+        child2Div1.innerHTML = `${dataChild[index-1].word}`;
+        
+        const child2Div2 = document.createElement("p");
+        child2Div2.classList.add("card-text");
+        child2Div2.innerHTML = 'Meaning/Pronounciation';
+
+        const child2Div3 = document.createElement("p");
+        child2Div3.classList.add("card-text","h5");
+        child2Div3.innerHTML = `${dataChild[index-1].meaning} / ${dataChild[index-1].pronunciation}`;
+
+        const child2Div4 = document.createElement("div");
+        child2Div4.classList.add("card-footer","d-flex","justify-content-between");
+        child2Div4.style.borderTop = "0px";
+        child2Div4.style.backgroundColor = "transparent";
+              const childChild2Div4 = document.createElement("div");
+              childChild2Div4.innerHTML = `<img src="Assets/circle-info-solid-full.svg" style="height:40px; width:40px; cursor:pointer" class="border p-2 rounded" alt="" type="button" data-bs-toggle="modal" data-bs-target="#myModal">
+<div class="modal p-0 m-0" id="myModal">
+  <div class="modal-dialog modal-dialog-centered" style="width:50%;">
+    <div class="modal-content p-0 m-0" style="height:40vh;">
+
+      <div  class="modal-body border rounded d-flex flex-column justify-content-between align-items-start p-0 ps-2 pb-1 m-3">
+         <h4 id="model-body-header" class="modal-title p-0 m-0"></h4>
+         <div class="d-flex flex-column align-items-start">
+         <p class="p-0 m-0"><b class="p-0 m-0">Meaning</b></p>
+         <p class="p-0 m-0" id="model-body-text"></p>
+         </div>
+
+         <div class="d-flex flex-column align-items-start">
+         <p class="p-0 m-0"><b class="p-0 m-0">Example</b></p>
+         <p class="p-0 m-0 text-start" id="model-body-text2"></p>
+         </div>
+
+         <div class="d-flex flex-column align-items-start">
+         <p class="p-0 m-0"><b class="p-0 m-0">সমার্থক শব্দ গুলো</b></p>
+         <p class="p-0 m-0" id="model-body-text3"></p>
+         </div>
+
+
+         
+      </div>
+
+      <div class="modal-footer d-flex justify-content-start p-0 m-3" style="border:none">
+        <button type="button" class="btn text-white py-1 px-3 m-0" style="background-color:blue;" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>`;
+  const child2Child2Div4 = document.createElement("div");
+                child2Child2Div4.innerHTML = `<img src="Assets/volume-high-solid-full.svg" style="height:40px; width:40px; cursor:pointer" class="border p-2 rounded" alt="">`;
+                child2Div4.append(childChild2Div4,child2Child2Div4);
+
+              childChild2Div4.addEventListener("click",function(){
+
+
+                fetch(`https://openapi.programming-hero.com/api/word/${dataChild[index-1].id}`).then((res)=>res.json()).then((dataChild2)=>display2(dataChild2.data));
+          function display2(dataChild2){
+            document.getElementById("model-body-header").innerHTML = dataChild2.word + ` (<img src="Assets/microphone-solid-full.svg" style="height:60px; width:43px; cursor:pointer"  alt="">: ` + dataChild2.pronunciation +")";
+            document.getElementById("model-body-text").innerHTML = dataChild2.meaning;
+            document.getElementById("model-body-text2").innerHTML = dataChild2.sentence;
+            document.getElementById("model-body-text3").innerHTML = dataChild2.synonyms;
+
+
+          }
+
+
+              })
+
+        childDiv.append(child2Div1,child2Div2,child2Div3,child2Div4);
+
+          }
+       } }}
+
+          }
+          }
+      loadCategories();
+      for(let i=1;i<=5;i++){
+      document.getElementById(`question${i}`).addEventListener("click",function(){
+        const question = document.getElementById(`question${i}`);
+       const plus = question.querySelector("#plus");
+       const minus = question.querySelector("#minus");
+        changeDisplay(plus);
+        changeDisplay(minus);
+        function changeDisplay(e){
+       if(e.style.display==="block"){
+        e.style.display="none";
+       }
+       else{
+        e.style.display="block";
+       }
+      }
+      });
+      }
+      const getStartedButton = document.getElementById("getStartedButton");
+      getStartedButton.addEventListener("click",function(){
+        const inputField = document.getElementById("inputField");
+        const name = inputField.value;
+        const passwordField = document.getElementById("passwordField");
+        const password = passwordField.value;
+        if ((name.length!==0) && (password==="123456")) {
+         LetsLearnVocabularies();
+        }
+      })
+  </script>
+</body>
+</html>
